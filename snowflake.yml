@@ -1,0 +1,26 @@
+# Snowflake CLI project definition for `snow snowpark deploy`.
+# This is the declarative alternative to scripts/deploy.py — same procedure.
+#
+#   snow snowpark build
+#   snow snowpark deploy --connection my_conn
+#
+# Schema is definition_version 2 (current Snowflake CLI). If your installed
+# `snow` version disagrees, generate a fresh template with
+# `snow snowpark init tmp` and compare.
+definition_version: 2
+
+entities:
+  generate_report:
+    type: procedure
+    identifier:
+      name: GENERATE_REPORT
+    handler: "reporting.handler.main"
+    runtime: "3.11"
+    signature:
+      - name: "stage_path"
+        type: "string"
+    returns: string
+    stage: snowpark_artifacts          # internal stage that holds the build zip
+    artifacts:
+      - src: src/reporting
+        dest: reporting/               # so the handler resolves as reporting.handler.main

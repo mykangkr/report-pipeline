@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Generated report artifacts
+out/
+
+# Snowflake build output
+*.zip
+.snowflake/
+
+# OS / editor
+.DS_Store

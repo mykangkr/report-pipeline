@@ -1,0 +1,4 @@
+# Local development (rendering + deploy). The Snowflake runtime gets these
+# from its own Anaconda channel via the procedure's PACKAGES, not from here.
+reportlab
+snowflake-snowpark-python
